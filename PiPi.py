@@ -25,27 +25,137 @@ def main():
     )
 
     parser.add_argument(
-        "source",
-        nargs="?",
+        "-i", "--input",
+        dest="source",
         help="Source pin to start the routing from"
     )
 
     parser.add_argument(
-        "dest",
-        nargs="?",
-        help="Dest pin to end the routing at"
+        "-o", "--output",
+        dest="dest",
+        help="Destination pin to end the routing at"
+    )
+
+    parser.add_argument(
+        "-r", "--routing",
+        choices=("bfs", "dijkstra", "a*"),
+        default="a*",
+        help="Routing algorithm to use (default: a*)"
+    )
+
+    parser.add_argument(
+        "--test-routing",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="Run every routing algorithm on the built-in pin pairs"
     )
 
 
     args = parser.parse_args()
     routemap = parse_file(args.filename)
-    
-    route_dict, biggest_queue, routing_map_accesses = bfs(routemap, args.source, args.dest)
+
+    routing_algorithms = {
+        "bfs": bfs,
+        "dijkstra": dijkstra,
+        "a*": a_star,
+    }
+
+
+    if args.test_routing:
+        test_setup(routing_algorithms, routemap)
+        return
+
+    if not args.source or not args.dest:
+        parser.error("--input and --output are required unless --test-routing is enabled")
+
+    route_dict, biggest_queue, routing_map_accesses, cost = routing_algorithms[args.routing](
+        routemap, args.source, args.dest
+    )
+
     if args.dest in route_dict:
         path = reconstruct_path(route_dict, args.dest)
-        print("Found a path: ", path , " took ", routing_map_accesses, " routing map accesses and ", biggest_queue, " was the biggest queue")
+        print(
+            f"Found a path ({len(path) - 1} hops): {path}; "
+            f"{routing_map_accesses} routing-map accesses; "
+            f"largest queue: {biggest_queue}"
+        )
     else:
-        print("Could not find a connection!")
+        print(
+            f"Could not find a connection; {routing_map_accesses} routing-map "
+            f"accesses; largest queue: {biggest_queue}"
+        )
+
+def test_setup(routing_algorithms, routemap):
+    test_routes = (
+        ("X2Y3.N2MID5", "X2Y3.W1END1"),
+        ("X3Y4.W2END3", "X2Y3.N2MID5"),
+        ("X3Y4.W2END3", "X1Y0.N4END4"),
+        ("X1Y0.N4END4", "X2Y3.W1END1"),
+        ("X2Y3.W1END1", "X2Y4.W6BEG11"),
+        ("X2Y4.W6BEG11", "X3Y1.E1BEG3"),
+    )
+
+    for algorithm_name, algorithm in routing_algorithms.items():
+        print(f"\n{algorithm_name}:")
+
+        for source, destination in test_routes:
+            route_dict, peak_queue, dictionary_lookups, cost = algorithm(
+                routemap, source, destination
+            )
+            result = "found" if destination in route_dict else "not found"
+            path = reconstruct_path(route_dict, destination)
+            path_length = len(path)
+            
+            print(
+                f"  {source} -> {destination}: {result}; "
+                f"{dictionary_lookups} dictionary lookups; "
+                f"peak queue: {peak_queue}; "
+                f"route cost: {cost}; "
+                f"Path: {path}; "
+                f"Path length: {path_length}; "
+            )
+
+# Big picture Idea, connects the src_dest_pairs one by one using the algorithm and the 
+# routing_map given(which also stores the weights for the connections)
+# Stores the wire usage in: usage_dict. 
+def path_finder(routing_map, src_dest_pairs, pfac_init=0.5, pfac_growth=1.6,
+                hfac=0.5, max_iter=50, capacity=1, verbose=False):
+    hist = {}         # history of overuse             damn
+    pfac = pfac_init
+
+    for iteration in range(1, max_iter + 1):
+        usage = {}       # rip-up: every run starts empty
+        routes = {}
+
+        for pair in src_dest_pairs:
+            src, dest = pair[0], pair[1]
+            route_dict, _, _, _ = a_star(routing_map, src, dest, usage, hist, pfac)
+            if dest not in route_dict:
+                raise ValueError(f"No path from {src} to {dest}")
+            path = reconstruct_path(route_dict, dest)
+            routes[pair] = path
+            for wire in path:          # wire is not unique!!! we need different 
+                usage[wire] += 1
+
+        overused = {}
+        for wire, usage_count in usage.items():
+            if usage_count > capacity:
+                overused[wire] = usage_count
+
+        if verbose:
+            print(f"run {iteration}: pfac={pfac:.2f} overused={overused}")
+        if len(overused) == 0:
+            return routes, iteration   # legal routing found
+
+        for wire, usage_count in overused.items():
+            extra_usage = usage_count - capacity
+            penalty = hfac * extra_usage
+            old_penalty = hist.get(wire, 0)
+            hist[wire] = old_penalty + penalty
+
+        pfac = pfac * pfac_growth
+
+    return None, max_iter              # did not converge
 
 
 
@@ -85,7 +195,40 @@ def parse_file(filename):
     return routing
 
 
-def dijkstra(routing_map, src, dest):
+def get_lut_pins(routing_map): # returns all the input and output Lut pins. 
+    input_pins = set()
+    output_pins = set()
+
+    for source, connections in routing_map.items():
+        pins_in_entry = [source]
+        for connection in connections:
+            destination = (
+                f"{connection.destination_tile}.{connection.destination_wire}"
+            )
+            pins_in_entry.append(destination)
+
+        for pin in pins_in_entry:
+            wire = pin.split(".", 1)[1]
+            if (
+                len(wire) == 5
+                and wire[0] == "L"
+                and wire[1] in "ABCDEFGH"
+                and wire[2:4] == "_I"
+                and wire[4] in "0123"
+            ):
+                input_pins.add(pin)
+            elif (
+                len(wire) == 4
+                and wire[0] == "L"
+                and wire[1] in "ABCDEFGH"
+                and wire[2:] == "_O"
+            ):
+                output_pins.add(pin)
+
+    return sorted(input_pins), sorted(output_pins)
+
+
+def dijkstra(routing_map, src, dest):    #TODO weighing the routes might need to add smth to the connection.
     route_dict = {src: None}
     done_nodes = set()
     unvisited_dict = {src: 0}
@@ -104,7 +247,7 @@ def dijkstra(routing_map, src, dest):
         done_nodes.add(current_node_name)
 
         if current_node_name == dest:
-            return route_dict, biggest_queue, routing_map_accesses
+            return route_dict, biggest_queue, routing_map_accesses, current_node_dist
 
 
         current_node_neighbours = routing_map.get(current_node_name, [])
@@ -118,7 +261,7 @@ def dijkstra(routing_map, src, dest):
             if current_node_neighbour_name in done_nodes:
                 continue
 
-            new_dist = current_node_dist + 1
+            new_dist = current_node_dist + int(current_node_neighbour.mux)                      # this is the weight function currently uses the mux given in the pips
             if new_dist < unvisited_dict.get(current_node_neighbour_name, math.inf):
                 unvisited_dict[current_node_neighbour_name] = new_dist
                 route_dict[current_node_neighbour_name] = current_node_name
@@ -128,11 +271,15 @@ def dijkstra(routing_map, src, dest):
                 )
                 biggest_queue = max(biggest_queue, len(unvisited_list))
 
-    print("Could not find a connection!")
-    return route_dict, biggest_queue, routing_map_accesses
+    return route_dict, biggest_queue, routing_map_accesses, math.inf
 
 
-def a_star(routing_map, src, dest):
+
+
+def a_star(routing_map, src, dest, usage=None, hist=None, pfac=0.0, h_weight=1):
+    usage = usage if usage is not None else {}   # this is just for the case when we do not input usage or hist.
+    hist = hist if hist is not None else {}
+
     def manhattan_distance(node_name, destination_name):
         node_tile = node_name.split(".", 1)[0]
         destination_tile = destination_name.split(".", 1)[0]
@@ -146,15 +293,22 @@ def a_star(routing_map, src, dest):
 
         return abs(node_x - destination_x) + abs(node_y - destination_y)
 
+
+    def step_cost(conn, neighbour_name):
+        base = 1                       # or int(conn.mux)
+        return (base + hist.get(neighbour_name, 0)) * (1 + pfac * usage.get(neighbour_name, 0))
+
+
     route_dict = {src: None}
     done_nodes = set()
     unvisited_dict = {src: 0}
     unvisited_list = [(manhattan_distance(src, dest), 0, src)]
     biggest_queue = 1
     routing_map_accesses = 0
+    progression_list = []
 
     while unvisited_list:
-        _, current_node_dist, current_node_name = heapq.heappop(unvisited_list)
+        _, current_node_dist, current_node_name = heapq.heappop(unvisited_list)    # this ignores the manhatten distance thingy
 
         # Ignore an older heap entry if a shorter route was found later.
         if current_node_dist != unvisited_dict.get(current_node_name, math.inf):
@@ -164,7 +318,8 @@ def a_star(routing_map, src, dest):
         done_nodes.add(current_node_name)
 
         if current_node_name == dest:
-            return route_dict, biggest_queue, routing_map_accesses
+          #  print(progression_list)                                                                    progression list is needed for the a* exercise
+            return route_dict, biggest_queue, routing_map_accesses, current_node_dist
 
 
         current_node_neighbours = routing_map.get(current_node_name, [])
@@ -177,27 +332,28 @@ def a_star(routing_map, src, dest):
             )
             if current_node_neighbour_name in done_nodes:
                 continue
-
-            new_dist = current_node_dist + 1
+            elif current_node_neighbour_name == dest:
+                progression_list.append(current_node_dist + 1)
+            new_dist = current_node_dist + step_cost(current_node_neighbour, current_node_neighbour_name)
+            #new_dist = current_node_dist + 1 # for 4.2.b we need the amount of wires as a heuristic    #   int(current_node_neighbour.mux)             # this is the weight function currently uses the mux given in the pips
             if new_dist < unvisited_dict.get(current_node_neighbour_name, math.inf):
                 unvisited_dict[current_node_neighbour_name] = new_dist
                 route_dict[current_node_neighbour_name] = current_node_name
                 estimated_total_dist = (
-                    new_dist + manhattan_distance(current_node_neighbour_name, dest)
+                    new_dist + 3*manhattan_distance(current_node_neighbour_name, dest)      #smth*manhattan distance makes have more weight.  6 is just an idea. Might also not work well with small distances so be careful. 
                 )
                 heapq.heappush(
                     unvisited_list,
                     (estimated_total_dist, new_dist, current_node_neighbour_name)
                 )
                 biggest_queue = max(biggest_queue, len(unvisited_list))
-    print("Couldn't find a connections")
-    return route_dict, biggest_queue, routing_map_accesses
+    return route_dict, biggest_queue, routing_map_accesses, math.inf
 
 
 
 def bfs(routing_map, src, dest):
     if(src == dest):
-        return [], 0, 0
+        return {src: None}, 0, 0, 0
     
     routing_map_accesses = 0          # accesses
     biggest_queue = 0
@@ -211,20 +367,14 @@ def bfs(routing_map, src, dest):
             biggest_queue = len(queue)
 
         pin_to_check = queue.pop(0)
-        print(pin_to_check)
-        
-        connections_list = routing_map[pin_to_check]
-        print(connections_list)
+        connections_list = routing_map.get(pin_to_check, [])
         routing_map_accesses += 1
         # going through all the cnnections that it has.
         for r in range (0, len(connections_list)):
             dest_name = f"{connections_list[r].destination_tile}.{connections_list[r].destination_wire}"
-            print(dest_name)
-            print(dest)
-            print(dest_name == dest)
             if dest_name == dest:
                 route_dict[dest_name] = pin_to_check
-                return  route_dict, biggest_queue, routing_map_accesses                 ## found a connection 
+                return  route_dict, biggest_queue, routing_map_accesses, 0                 ## found a connection 
             elif dest_name not in route_dict:
                 next_queue.append(dest_name)
                 route_dict[dest_name] = pin_to_check          # Add it to the 
@@ -233,8 +383,7 @@ def bfs(routing_map, src, dest):
             queue = next_queue   # this prob does not work because of pointers      sikkkkkkkkkeeeeeee
             next_queue = []
 
-    print("Could not find a connection!")
-    return route_dict, biggest_queue, routing_map_accesses
+    return route_dict, biggest_queue, routing_map_accesses, 0
 
 
 def reconstruct_path(route_dict, dest):

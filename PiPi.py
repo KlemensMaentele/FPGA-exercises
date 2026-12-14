@@ -84,9 +84,14 @@ def main():
     if not args.source or not args.dest:
         parser.error("--input and --output are required unless a test mode is enabled")
 
-    route_dict, biggest_queue, routing_map_accesses, cost = routing_algorithms[args.routing](
-        routemap, args.source, args.dest
-    )
+    if args.routing == "a*":
+        route_dict, biggest_queue, routing_map_accesses, cost = a_star(
+            routemap, args.source, args.dest, show_progress=True
+        )
+    else:
+        route_dict, biggest_queue, routing_map_accesses, cost = routing_algorithms[args.routing](
+            routemap, args.source, args.dest
+        )
 
     if args.dest in route_dict:
         path = reconstruct_path(route_dict, args.dest)
@@ -123,8 +128,12 @@ def test_setup(routing_algorithms, routemap):
             print(f"{name:8} {corner:12} found={found} "
                   f"lookups={lookups} peak queue={peak_queue} hops={hops}")
 
+    for corner, destination in test_routes:
+        print(f"\nA* progression for {corner}:")
+        a_star(routemap, source, destination, show_progress=True)
+
     with open("routing_experiment.csv", "w", newline="") as file:
-        writer = csv.writer(file)
+        writer = csv.writer(file, lineterminator="\n")
         writer.writerow(("algorithm", "corner", "source", "destination",
                          "found", "lookups", "peak_queue", "hops"))
         writer.writerows(results)
@@ -340,7 +349,7 @@ def dijkstra(routing_map, src, dest):    #TODO weighing the routes might need to
 
 
 def a_star(routing_map, src, dest, usage=None, hist=None, pfac=0.0,
-           h_weight=8, base_cost=None):
+           h_weight=6, base_cost=None, show_progress=False):
     usage = usage if usage is not None else {}   # this is just for the case when we do not input usage or hist.
     hist = hist if hist is not None else {}
 
@@ -369,7 +378,8 @@ def a_star(routing_map, src, dest, usage=None, hist=None, pfac=0.0,
     unvisited_list = [(h_weight * manhattan_distance(src, dest), 0, src)]
     biggest_queue = 1
     routing_map_accesses = 0
-    progression_list = []
+    progression_list = [(0, 0)] if src == dest else []
+    iteration = 0
 
     while unvisited_list:
         _, current_node_dist, current_node_name = heapq.heappop(unvisited_list)    # this ignores the manhatten distance thingy
@@ -380,9 +390,15 @@ def a_star(routing_map, src, dest, usage=None, hist=None, pfac=0.0,
         if current_node_name in done_nodes:
             continue
         done_nodes.add(current_node_name)
+        iteration += 1
 
         if current_node_name == dest:
-          #  print(progression_list)                                                                    progression list is needed for the a* exercise
+            if show_progress:
+                print("Target cost: first discovery, then improvements")
+                print("| Search iteration | Cost to target |")
+                print("|---:|---:|")
+                for step, target_cost in progression_list:
+                    print(f"| {step} | {target_cost:g} |")
             return route_dict, biggest_queue, routing_map_accesses, current_node_dist
 
 
@@ -396,11 +412,11 @@ def a_star(routing_map, src, dest, usage=None, hist=None, pfac=0.0,
             )
             if current_node_neighbour_name in done_nodes:
                 continue
-            elif current_node_neighbour_name == dest:
-                progression_list.append(current_node_dist + 1)
             new_dist = current_node_dist + step_cost(current_node_neighbour, current_node_neighbour_name)
             #new_dist = current_node_dist + 1 # for 4.2.b we need the amount of wires as a heuristic    #   int(current_node_neighbour.mux)             # this is the weight function currently uses the mux given in the pips
             if new_dist < unvisited_dict.get(current_node_neighbour_name, math.inf):
+                if show_progress and current_node_neighbour_name == dest:
+                    progression_list.append((iteration, new_dist))
                 unvisited_dict[current_node_neighbour_name] = new_dist
                 route_dict[current_node_neighbour_name] = current_node_name
                 estimated_total_dist = (

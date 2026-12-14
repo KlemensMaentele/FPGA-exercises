@@ -24,7 +24,9 @@ The routing algorithm defaults to A* when `-r` is omitted.
 `--test-routing` routes from `X1Y1.LA_O` to `LH_I0` in each of the four corner
 LUT tiles with BFS, Dijkstra, and A*. It prints routing-map lookups, peak queue
 size, and path length, and saves the values in `routing_experiment.csv` for
-plotting. It does not require `-i` or `-o`.
+plotting. It also prints the A* target-cost progression for each corner.
+It prints the normal A* metrics first, then runs A* again for the progression.
+It does not require `-i` or `-o`.
 Run `python make_routing_table.py` to create a Markdown table from the CSV.
 
 `--random-test PERCENT DESTINATIONS` selects that percentage of LUT outputs

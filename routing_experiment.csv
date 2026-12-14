@@ -1,0 +1,13 @@
+algorithm,corner,source,destination,found,lookups,peak_queue,hops
+bfs,top-left,X1Y1.LA_O,X1Y1.LH_I0,True,348,227,5
+bfs,bottom-left,X1Y1.LA_O,X1Y4.LH_I0,True,3840,675,13
+bfs,top-right,X1Y1.LA_O,X3Y1.LH_I0,True,1633,559,9
+bfs,bottom-right,X1Y1.LA_O,X3Y4.LH_I0,True,7102,675,19
+dijkstra,top-left,X1Y1.LA_O,X1Y1.LH_I0,True,354,226,5
+dijkstra,bottom-left,X1Y1.LA_O,X1Y4.LH_I0,True,3676,696,13
+dijkstra,top-right,X1Y1.LA_O,X3Y1.LH_I0,True,1807,564,9
+dijkstra,bottom-right,X1Y1.LA_O,X3Y4.LH_I0,True,7245,696,19
+a*,top-left,X1Y1.LA_O,X1Y1.LH_I0,True,320,226,5
+a*,bottom-left,X1Y1.LA_O,X1Y4.LH_I0,True,2441,687,13
+a*,top-right,X1Y1.LA_O,X3Y1.LH_I0,True,1049,396,9
+a*,bottom-right,X1Y1.LA_O,X3Y4.LH_I0,True,6511,804,19

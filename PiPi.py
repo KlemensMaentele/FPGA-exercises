@@ -1,5 +1,6 @@
 
 import argparse
+import csv
 from dataclasses import dataclass
 import heapq
 import math
@@ -48,7 +49,7 @@ def main():
         "--test-routing",
         action=argparse.BooleanOptionalAction,
         default=False,
-        help="Run every routing algorithm on the built-in pin pairs"
+        help="Compare BFS, Dijkstra, and A* on the four fabric corners"
     )
 
     parser.add_argument(
@@ -101,34 +102,33 @@ def main():
         )
 
 def test_setup(routing_algorithms, routemap):
+    source = "X1Y1.LA_O"
     test_routes = (
-        ("X2Y3.N2MID5", "X2Y3.W1END1"),
-        ("X3Y4.W2END3", "X2Y3.N2MID5"),
-        ("X3Y4.W2END3", "X1Y0.N4END4"),
-        ("X1Y0.N4END4", "X2Y3.W1END1"),
-        ("X2Y3.W1END1", "X2Y4.W6BEG11"),
-        ("X2Y4.W6BEG11", "X3Y1.E1BEG3"),
+        ("top-left", "X1Y1.LH_I0"),
+        ("bottom-left", "X1Y4.LH_I0"),
+        ("top-right", "X3Y1.LH_I0"),
+        ("bottom-right", "X3Y4.LH_I0"),
     )
+    results = []
 
-    for algorithm_name, algorithm in routing_algorithms.items():
-        print(f"\n{algorithm_name}:")
-
-        for source, destination in test_routes:
-            route_dict, peak_queue, dictionary_lookups, cost = algorithm(
+    for name, algorithm in routing_algorithms.items():
+        for corner, destination in test_routes:
+            route_dict, peak_queue, lookups, _ = algorithm(
                 routemap, source, destination
             )
-            result = "found" if destination in route_dict else "not found"
-            path = reconstruct_path(route_dict, destination)
-            path_length = len(path)
+            found = destination in route_dict
+            hops = len(reconstruct_path(route_dict, destination)) - 1 if found else ""
+            results.append((name, corner, source, destination, found,
+                            lookups, peak_queue, hops))
+            print(f"{name:8} {corner:12} found={found} "
+                  f"lookups={lookups} peak queue={peak_queue} hops={hops}")
 
-            print(
-                f"  {source} -> {destination}: {result}; "
-                f"{dictionary_lookups} dictionary lookups; "
-                f"peak queue: {peak_queue}; "
-                f"route cost: {cost}; "
-                f"Path: {path}; "
-                f"Path length: {path_length}; "
-            )
+    with open("routing_experiment.csv", "w", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow(("algorithm", "corner", "source", "destination",
+                         "found", "lookups", "peak_queue", "hops"))
+        writer.writerows(results)
+    print("Saved routing_experiment.csv")
 
 
 def test_random_routes(routing_map, percentage, destinations_per_source):
@@ -168,7 +168,7 @@ def test_random_routes(routing_map, percentage, destinations_per_source):
     return routes, iterations
 
 def path_finder(routing_map, src_dest_pairs, pfac_init=0.5, pfac_growth=1.6,
-                hfac=0.5, max_iter=50, capacity=1, verbose=False):
+                hfac=0.5, max_iter=30, capacity=1, verbose=False):
     """Route connections while increasing the cost of congested wires."""
     hist = {}
     pfac = pfac_init
@@ -180,7 +180,8 @@ def path_finder(routing_map, src_dest_pairs, pfac_init=0.5, pfac_growth=1.6,
 
         for pair in src_dest_pairs:
             src, dest = pair[0], pair[1]
-            route_dict, _, _, _ = a_star(routing_map, src, dest, usage, hist, pfac)
+            route_dict, _, _, _ = a_star(routing_map, src, dest, usage, hist, pfac,
+                                         h_weight=3, base_cost=1)
             if dest not in route_dict:
                 raise ValueError(f"No path from {src} to {dest}")
             path = reconstruct_path(route_dict, dest)
@@ -338,7 +339,8 @@ def dijkstra(routing_map, src, dest):    #TODO weighing the routes might need to
 
 
 
-def a_star(routing_map, src, dest, usage=None, hist=None, pfac=0.0, h_weight=1):
+def a_star(routing_map, src, dest, usage=None, hist=None, pfac=0.0,
+           h_weight=8, base_cost=None):
     usage = usage if usage is not None else {}   # this is just for the case when we do not input usage or hist.
     hist = hist if hist is not None else {}
 
@@ -357,14 +359,14 @@ def a_star(routing_map, src, dest, usage=None, hist=None, pfac=0.0, h_weight=1):
 
 
     def step_cost(conn, neighbour_name):
-        base = 1                       # or int(conn.mux)
+        base = int(conn.mux) if base_cost is None else base_cost
         return (base + hist.get(neighbour_name, 0)) * (1 + pfac * usage.get(neighbour_name, 0))
 
 
     route_dict = {src: None}
     done_nodes = set()
     unvisited_dict = {src: 0}
-    unvisited_list = [(manhattan_distance(src, dest), 0, src)]
+    unvisited_list = [(h_weight * manhattan_distance(src, dest), 0, src)]
     biggest_queue = 1
     routing_map_accesses = 0
     progression_list = []
@@ -402,7 +404,7 @@ def a_star(routing_map, src, dest, usage=None, hist=None, pfac=0.0, h_weight=1):
                 unvisited_dict[current_node_neighbour_name] = new_dist
                 route_dict[current_node_neighbour_name] = current_node_name
                 estimated_total_dist = (
-                    new_dist + 3*manhattan_distance(current_node_neighbour_name, dest)      #smth*manhattan distance makes have more weight.  6 is just an idea. Might also not work well with small distances so be careful. 
+                    new_dist + h_weight * manhattan_distance(current_node_neighbour_name, dest)
                 )
                 heapq.heappush(
                     unvisited_list,
@@ -415,37 +417,34 @@ def a_star(routing_map, src, dest, usage=None, hist=None, pfac=0.0, h_weight=1):
 
 def bfs(routing_map, src, dest):
     if(src == dest):
-        return {src: None}, 0, 0, 0
+        return {src: None}, 1, 0, 0
     
-    routing_map_accesses = 0          # accesses
-    biggest_queue = 0
+    routing_map_accesses = 0
+    biggest_queue = 1
     route_dict = {}
     route_dict[src] = None
     queue = []
     next_queue = []
-    queue.append(src)     # not really sure what src is 
+    queue.append(src)
     while(len(queue) != 0):
-        if(len(queue) > biggest_queue):
-            biggest_queue = len(queue)
-
         pin_to_check = queue.pop(0)
+        if pin_to_check == dest:
+            return route_dict, biggest_queue, routing_map_accesses, 0
+
         connections_list = routing_map.get(pin_to_check, [])
         routing_map_accesses += 1
-        # going through all the cnnections that it has.
-        for r in range (0, len(connections_list)):
+        for r in range(0, len(connections_list)):
             dest_name = f"{connections_list[r].destination_tile}.{connections_list[r].destination_wire}"
-            if dest_name == dest:
-                route_dict[dest_name] = pin_to_check
-                return  route_dict, biggest_queue, routing_map_accesses, 0                 ## found a connection 
-            elif dest_name not in route_dict:
+            if dest_name not in route_dict:
                 next_queue.append(dest_name)
-                route_dict[dest_name] = pin_to_check          # Add it to the 
+                route_dict[dest_name] = pin_to_check
+                biggest_queue = max(biggest_queue, len(queue) + len(next_queue))
 
         if(len(queue) == 0):
-            queue = next_queue   # this prob does not work because of pointers      sikkkkkkkkkeeeeeee
+            queue = next_queue
             next_queue = []
 
-    return route_dict, biggest_queue, routing_map_accesses, 0
+    return route_dict, biggest_queue, routing_map_accesses, math.inf
 
 
 def reconstruct_path(route_dict, dest):

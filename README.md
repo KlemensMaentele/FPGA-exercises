@@ -21,10 +21,11 @@ python PiPi.py --no-test-routing -i SOURCE_PIN -o DESTINATION_PIN
 
 The routing algorithm defaults to A* when `-r` is omitted.
 
-`--test-routing` runs BFS, Dijkstra, and A* on the same six predetermined pin
-pairs already defined in `test_setup`. For each run it reports whether a path
-was found, dictionary lookups, and peak queue size. The test mode does not
-require `-i` or `-o`; use `--no-test-routing` to explicitly disable it.
+`--test-routing` routes from `X1Y1.LA_O` to `LH_I0` in each of the four corner
+LUT tiles with BFS, Dijkstra, and A*. It prints routing-map lookups, peak queue
+size, and path length, and saves the values in `routing_experiment.csv` for
+plotting. It does not require `-i` or `-o`.
+Run `python make_routing_table.py` to create a Markdown table from the CSV.
 
 `--random-test PERCENT DESTINATIONS` selects that percentage of LUT outputs
 and routes each selected output to the given number of random LUT inputs using

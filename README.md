@@ -9,20 +9,28 @@ pins with `-i` and `-o`. The PIP file is an optional positional argument
 and defaults to `pips.txt`.
 
 ```sh
-Feel free to use python PiPi.py --help
-
-Usage examples:
+python PiPi.py --help
 python PiPi.py -i SOURCE_PIN -o DESTINATION_PIN -r bfs
 python PiPi.py pips.txt -i SOURCE_PIN -o DESTINATION_PIN -r dijkstra
 python PiPi.py -i SOURCE_PIN -o DESTINATION_PIN -r 'a*'
 python PiPi.py --test-routing
+python PiPi.py --random-test 20 2
+python PiPi.py --random-test 100 4
 python PiPi.py --no-test-routing -i SOURCE_PIN -o DESTINATION_PIN
 ```
-Also use 
+
 The routing algorithm defaults to A* when `-r` is omitted.
 
 `--test-routing` runs BFS, Dijkstra, and A* on the same six predetermined pin
 pairs already defined in `test_setup`. For each run it reports whether a path
 was found, dictionary lookups, and peak queue size. The test mode does not
 require `-i` or `-o`; use `--no-test-routing` to explicitly disable it.
+
+`--random-test PERCENT DESTINATIONS` selects that percentage of LUT outputs
+and routes each selected output to the given number of random LUT inputs using
+Pathfinder. Sources and destinations are unique within a test. For the exercise,
+try percentages 20, 40, 60, 80, and 100 with 1 to 4 destinations each.
+Each run reports overused wires, excess wire usage, average path length, and
+longest path length. The final line reports success and the iteration count.
+Pathfinder stops after 30 iterations if it has not found a legal routing.
 

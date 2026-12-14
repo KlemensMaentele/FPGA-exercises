@@ -3,6 +3,7 @@ import argparse
 from dataclasses import dataclass
 import heapq
 import math
+import random
 
 @dataclass   #this is like a struct
 class Connection:
@@ -50,7 +51,13 @@ def main():
         help="Run every routing algorithm on the built-in pin pairs"
     )
 
-
+    parser.add_argument(
+        "--random-test",
+        nargs=2,
+        type=int,
+        metavar=("PERCENT", "DESTINATIONS"),
+        help="Route a random percentage of LUT outputs to this many inputs each"
+    )
     args = parser.parse_args()
     routemap = parse_file(args.filename)
 
@@ -65,8 +72,16 @@ def main():
         test_setup(routing_algorithms, routemap)
         return
 
+    if args.random_test:
+        percentage, destinations = args.random_test
+        try:
+            test_random_routes(routemap, percentage, destinations)
+        except ValueError as error:
+            parser.error(str(error))
+        return
+
     if not args.source or not args.dest:
-        parser.error("--input and --output are required unless --test-routing is enabled")
+        parser.error("--input and --output are required unless a test mode is enabled")
 
     route_dict, biggest_queue, routing_map_accesses, cost = routing_algorithms[args.routing](
         routemap, args.source, args.dest
@@ -105,7 +120,7 @@ def test_setup(routing_algorithms, routemap):
             result = "found" if destination in route_dict else "not found"
             path = reconstruct_path(route_dict, destination)
             path_length = len(path)
-            
+
             print(
                 f"  {source} -> {destination}: {result}; "
                 f"{dictionary_lookups} dictionary lookups; "
@@ -115,16 +130,52 @@ def test_setup(routing_algorithms, routemap):
                 f"Path length: {path_length}; "
             )
 
-# Big picture Idea, connects the src_dest_pairs one by one using the algorithm and the 
-# routing_map given(which also stores the weights for the connections)
-# Stores the wire usage in: usage_dict. 
+
+def test_random_routes(routing_map, percentage, destinations_per_source):
+    if not 0 < percentage <= 100:
+        raise ValueError("percentage must be between 1 and 100")
+    if destinations_per_source < 1:
+        raise ValueError("destinations per source must be at least 1")
+
+    input_pins, output_pins = get_lut_pins(routing_map)
+    source_count = round(len(output_pins) * percentage / 100)
+    if source_count == 0:
+        raise ValueError("percentage selects no LUT outputs")
+    if source_count * destinations_per_source > len(input_pins):
+        raise ValueError("not enough unique LUT inputs for these connections")
+
+    sources = random.sample(output_pins, source_count)
+    destinations = random.sample(input_pins, source_count * destinations_per_source)
+
+    pairs = []
+    for source_index, source in enumerate(sources):
+        start = source_index * destinations_per_source
+        for destination in destinations[start:start + destinations_per_source]:
+            pairs.append((source, destination))
+
+    print(f"Routing {len(pairs)} connections from {source_count} LUT outputs "
+          f"({percentage}%)")
+    try:
+        routes, iterations = path_finder(routing_map, pairs, verbose=True)
+    except ValueError as error:
+        print(f"Routing failed: {error}")
+        return None, 0
+
+    if routes is None:
+        print(f"Routing did not converge after {iterations} iterations")
+    else:
+        print(f"Routed all {len(routes)} connections in {iterations} iterations")
+    return routes, iterations
+
 def path_finder(routing_map, src_dest_pairs, pfac_init=0.5, pfac_growth=1.6,
                 hfac=0.5, max_iter=50, capacity=1, verbose=False):
-    hist = {}         # history of overuse             damn
+    """Route connections while increasing the cost of congested wires."""
+    hist = {}
     pfac = pfac_init
 
     for iteration in range(1, max_iter + 1):
         usage = {}       # rip-up: every run starts empty
+        wire_sources = {}
         routes = {}
 
         for pair in src_dest_pairs:
@@ -134,8 +185,11 @@ def path_finder(routing_map, src_dest_pairs, pfac_init=0.5, pfac_growth=1.6,
                 raise ValueError(f"No path from {src} to {dest}")
             path = reconstruct_path(route_dict, dest)
             routes[pair] = path
-            for wire in path:          # wire is not unique!!! we need different 
-                usage[wire] += 1
+            for wire in path:
+                if wire not in wire_sources:
+                    wire_sources[wire] = set()                # use a set to filter out duplicates
+                wire_sources[wire].add(src)
+                usage[wire] = len(wire_sources[wire])         # this allows a wire to be used by multiple routings that share a signal. 
 
         overused = {}
         for wire, usage_count in usage.items():
@@ -143,7 +197,15 @@ def path_finder(routing_map, src_dest_pairs, pfac_init=0.5, pfac_growth=1.6,
                 overused[wire] = usage_count
 
         if verbose:
-            print(f"run {iteration}: pfac={pfac:.2f} overused={overused}")
+            path_lengths = [len(path) - 1 for path in routes.values()]           # gets all the paths
+            excess_usage = sum(count - capacity for count in overused.values())      # gets all overused 
+            average_length = sum(path_lengths) / len(path_lengths) if path_lengths else 0       #
+            longest_path = max(path_lengths, default=0)
+            print(
+                f"run {iteration}: overused wires={len(overused)}, "
+                f"excess usage={excess_usage}, average hops={average_length:.1f}, "
+                f"longest path={longest_path} hops"
+            )
         if len(overused) == 0:
             return routes, iteration   # legal routing found
 

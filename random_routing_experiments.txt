@@ -1,0 +1,424 @@
+
+=== 20% of outputs, 1 sinks per output ===
+Reading file: pips.txt
+Routing 19 connections from 19 LUT outputs (20%), 1 sinks per output
+run 1: overused_wires=0; traffic_on_overused_wires=0; total_route_cost=187.00; total_path_length=187; 
+Routed all 19 connections in 1 iterations
+Process exit code: 0
+
+=== 20% of outputs, 2 sinks per output ===
+Reading file: pips.txt
+Routing 38 connections from 19 LUT outputs (20%), 2 sinks per output
+run 1: overused_wires=0; traffic_on_overused_wires=0; total_route_cost=360.00; total_path_length=360; 
+Routed all 38 connections in 1 iterations
+Process exit code: 0
+
+=== 20% of outputs, 3 sinks per output ===
+Reading file: pips.txt
+Routing 57 connections from 19 LUT outputs (20%), 3 sinks per output
+run 1: overused_wires=2; traffic_on_overused_wires=4; total_route_cost=619.00; total_path_length=617; 
+run 2: overused_wires=2; traffic_on_overused_wires=4; total_route_cost=621.60; total_path_length=619; 
+run 3: overused_wires=0; traffic_on_overused_wires=0; total_route_cost=621.00; total_path_length=619; 
+Routed all 57 connections in 3 iterations
+Process exit code: 0
+
+=== 20% of outputs, 4 sinks per output ===
+Reading file: pips.txt
+Routing 76 connections from 19 LUT outputs (20%), 4 sinks per output
+run 1: overused_wires=4; traffic_on_overused_wires=8; total_route_cost=761.00; total_path_length=754; 
+run 2: overused_wires=2; traffic_on_overused_wires=4; total_route_cost=764.30; total_path_length=756; 
+run 3: overused_wires=0; traffic_on_overused_wires=0; total_route_cost=766.50; total_path_length=764; 
+Routed all 76 connections in 3 iterations
+Process exit code: 0
+
+=== 40% of outputs, 1 sinks per output ===
+Reading file: pips.txt
+Routing 38 connections from 38 LUT outputs (40%), 1 sinks per output
+run 1: overused_wires=0; traffic_on_overused_wires=0; total_route_cost=370.00; total_path_length=370; 
+Routed all 38 connections in 1 iterations
+Process exit code: 0
+
+=== 40% of outputs, 2 sinks per output ===
+Reading file: pips.txt
+Routing 76 connections from 38 LUT outputs (40%), 2 sinks per output
+run 1: overused_wires=5; traffic_on_overused_wires=10; total_route_cost=763.50; total_path_length=760; 
+run 2: overused_wires=1; traffic_on_overused_wires=2; total_route_cost=766.80; total_path_length=762; 
+run 3: overused_wires=0; traffic_on_overused_wires=0; total_route_cost=769.00; total_path_length=768; 
+Routed all 76 connections in 3 iterations
+Process exit code: 0
+
+=== 40% of outputs, 3 sinks per output ===
+Reading file: pips.txt
+Routing 114 connections from 38 LUT outputs (40%), 3 sinks per output
+run 1: overused_wires=9; traffic_on_overused_wires=18; total_route_cost=1173.50; total_path_length=1164; 
+run 2: overused_wires=2; traffic_on_overused_wires=4; total_route_cost=1179.50; total_path_length=1168; 
+run 3: overused_wires=0; traffic_on_overused_wires=0; total_route_cost=1190.50; total_path_length=1186; 
+Routed all 114 connections in 3 iterations
+Process exit code: 0
+
+=== 40% of outputs, 4 sinks per output ===
+Reading file: pips.txt
+Routing 152 connections from 38 LUT outputs (40%), 4 sinks per output
+run 1: overused_wires=39; traffic_on_overused_wires=78; total_route_cost=1532.50; total_path_length=1508; 
+run 2: overused_wires=25; traffic_on_overused_wires=50; total_route_cost=1556.10; total_path_length=1516; 
+run 3: overused_wires=11; traffic_on_overused_wires=22; total_route_cost=1581.14; total_path_length=1540; 
+run 4: overused_wires=3; traffic_on_overused_wires=6; total_route_cost=1592.14; total_path_length=1558; 
+run 5: overused_wires=0; traffic_on_overused_wires=0; total_route_cost=1594.05; total_path_length=1560; 
+Routed all 152 connections in 5 iterations
+Process exit code: 0
+
+=== 60% of outputs, 1 sinks per output ===
+Reading file: pips.txt
+Routing 58 connections from 58 LUT outputs (60%), 1 sinks per output
+run 1: overused_wires=4; traffic_on_overused_wires=8; total_route_cost=646.00; total_path_length=644; 
+run 2: overused_wires=0; traffic_on_overused_wires=0; total_route_cost=644.00; total_path_length=642; 
+Routed all 58 connections in 2 iterations
+Process exit code: 0
+
+=== 60% of outputs, 2 sinks per output ===
+Reading file: pips.txt
+Routing 116 connections from 58 LUT outputs (60%), 2 sinks per output
+run 1: overused_wires=21; traffic_on_overused_wires=42; total_route_cost=1214.50; total_path_length=1202; 
+run 2: overused_wires=2; traffic_on_overused_wires=4; total_route_cost=1222.30; total_path_length=1208; 
+run 3: overused_wires=1; traffic_on_overused_wires=2; total_route_cost=1223.92; total_path_length=1212; 
+run 4: overused_wires=2; traffic_on_overused_wires=4; total_route_cost=1230.10; total_path_length=1216; 
+run 5: overused_wires=0; traffic_on_overused_wires=0; total_route_cost=1225.00; total_path_length=1214; 
+Routed all 116 connections in 5 iterations
+Process exit code: 0
+
+=== 60% of outputs, 3 sinks per output ===
+Reading file: pips.txt
+Routing 174 connections from 58 LUT outputs (60%), 3 sinks per output
+run 1: overused_wires=83; traffic_on_overused_wires=166; total_route_cost=1797.50; total_path_length=1748; 
+run 2: overused_wires=57; traffic_on_overused_wires=114; total_route_cost=1857.90; total_path_length=1778; 
+run 3: overused_wires=18; traffic_on_overused_wires=36; total_route_cost=1877.74; total_path_length=1792; 
+run 4: overused_wires=5; traffic_on_overused_wires=10; total_route_cost=1916.74; total_path_length=1842; 
+run 5: overused_wires=7; traffic_on_overused_wires=14; total_route_cost=1953.94; total_path_length=1860; 
+run 6: overused_wires=3; traffic_on_overused_wires=6; total_route_cost=1982.21; total_path_length=1886; 
+run 7: overused_wires=0; traffic_on_overused_wires=0; total_route_cost=1987.00; total_path_length=1912; 
+Routed all 174 connections in 7 iterations
+Process exit code: 0
+
+=== 60% of outputs, 4 sinks per output ===
+Reading file: pips.txt
+Routing 232 connections from 58 LUT outputs (60%), 4 sinks per output
+run 1: overused_wires=291; traffic_on_overused_wires=588; total_route_cost=2623.50; total_path_length=2456; 
+run 2: overused_wires=242; traffic_on_overused_wires=484; total_route_cost=2911.20; total_path_length=2550; 
+run 3: overused_wires=202; traffic_on_overused_wires=408; total_route_cost=3211.84; total_path_length=2638; 
+run 4: overused_wires=152; traffic_on_overused_wires=306; total_route_cost=3539.81; total_path_length=2762; 
+run 5: overused_wires=121; traffic_on_overused_wires=244; total_route_cost=3909.65; total_path_length=2942; 
+run 6: overused_wires=121; traffic_on_overused_wires=244; total_route_cost=4511.52; total_path_length=3094; 
+run 7: overused_wires=103; traffic_on_overused_wires=206; total_route_cost=5022.51; total_path_length=3200; 
+run 8: overused_wires=86; traffic_on_overused_wires=172; total_route_cost=5758.15; total_path_length=3310; 
+run 9: overused_wires=115; traffic_on_overused_wires=230; total_route_cost=8048.73; total_path_length=3504; 
+run 10: overused_wires=121; traffic_on_overused_wires=242; total_route_cost=11330.53; total_path_length=3594; 
+run 11: overused_wires=128; traffic_on_overused_wires=256; total_route_cost=16462.23; total_path_length=3768; 
+run 12: overused_wires=131; traffic_on_overused_wires=262; total_route_cost=23470.16; total_path_length=3812; 
+run 13: overused_wires=122; traffic_on_overused_wires=244; total_route_cost=33806.53; total_path_length=3658; 
+run 14: overused_wires=119; traffic_on_overused_wires=238; total_route_cost=50970.49; total_path_length=3684; 
+run 15: overused_wires=111; traffic_on_overused_wires=222; total_route_cost=71156.13; total_path_length=3626; 
+run 16: overused_wires=112; traffic_on_overused_wires=224; total_route_cost=129275.02; total_path_length=3620; 
+run 17: overused_wires=107; traffic_on_overused_wires=214; total_route_cost=193988.63; total_path_length=3724; 
+run 18: overused_wires=108; traffic_on_overused_wires=216; total_route_cost=308119.97; total_path_length=3626; 
+run 19: overused_wires=108; traffic_on_overused_wires=216; total_route_cost=555139.70; total_path_length=3678; 
+run 20: overused_wires=91; traffic_on_overused_wires=182; total_route_cost=707531.63; total_path_length=3512; 
+run 21: overused_wires=96; traffic_on_overused_wires=192; total_route_cost=1244071.47; total_path_length=3542; 
+run 22: overused_wires=93; traffic_on_overused_wires=186; total_route_cost=2002151.45; total_path_length=3564; 
+run 23: overused_wires=97; traffic_on_overused_wires=194; total_route_cost=3339928.98; total_path_length=3738; 
+run 24: overused_wires=106; traffic_on_overused_wires=212; total_route_cost=6009233.19; total_path_length=3672; 
+run 25: overused_wires=87; traffic_on_overused_wires=174; total_route_cost=8660942.25; total_path_length=3668; 
+run 26: overused_wires=86; traffic_on_overused_wires=172; total_route_cost=12998894.15; total_path_length=3846; 
+run 27: overused_wires=90; traffic_on_overused_wires=180; total_route_cost=20186363.56; total_path_length=3708; 
+run 28: overused_wires=108; traffic_on_overused_wires=216; total_route_cost=40732506.98; total_path_length=3718; 
+run 29: overused_wires=97; traffic_on_overused_wires=194; total_route_cost=59846642.29; total_path_length=3654; 
+run 30: overused_wires=100; traffic_on_overused_wires=200; total_route_cost=103020801.17; total_path_length=3808; 
+run 31: overused_wires=124; traffic_on_overused_wires=248; total_route_cost=193740603.39; total_path_length=3726; 
+run 32: overused_wires=120; traffic_on_overused_wires=240; total_route_cost=291372449.68; total_path_length=3728; 
+run 33: overused_wires=82; traffic_on_overused_wires=164; total_route_cost=391330340.96; total_path_length=3630; 
+run 34: overused_wires=119; traffic_on_overused_wires=238; total_route_cost=769043983.24; total_path_length=3786; 
+run 35: overused_wires=85; traffic_on_overused_wires=170; total_route_cost=1064953425.52; total_path_length=3628; 
+run 36: overused_wires=94; traffic_on_overused_wires=188; total_route_cost=1777096560.01; total_path_length=3780; 
+run 37: overused_wires=95; traffic_on_overused_wires=190; total_route_cost=2860076519.71; total_path_length=3766; 
+run 38: overused_wires=90; traffic_on_overused_wires=180; total_route_cost=4531517407.34; total_path_length=3738; 
+run 39: overused_wires=82; traffic_on_overused_wires=164; total_route_cost=7150516843.96; total_path_length=3624; 
+run 40: overused_wires=94; traffic_on_overused_wires=188; total_route_cost=11623511048.90; total_path_length=3544; 
+run 41: overused_wires=101; traffic_on_overused_wires=202; total_route_cost=19839890798.77; total_path_length=3712; 
+run 42: overused_wires=75; traffic_on_overused_wires=150; total_route_cost=27885457296.77; total_path_length=3662; 
+run 43: overused_wires=83; traffic_on_overused_wires=166; total_route_cost=52941441591.67; total_path_length=3794; 
+run 44: overused_wires=86; traffic_on_overused_wires=172; total_route_cost=81264174046.84; total_path_length=3708; 
+run 45: overused_wires=83; traffic_on_overused_wires=166; total_route_cost=115894981540.98; total_path_length=3736; 
+run 46: overused_wires=82; traffic_on_overused_wires=164; total_route_cost=208802523636.98; total_path_length=3610; 
+run 47: overused_wires=120; traffic_on_overused_wires=240; total_route_cost=416838793518.02; total_path_length=3732; 
+run 48: overused_wires=106; traffic_on_overused_wires=212; total_route_cost=609075034312.24; total_path_length=3820; 
+run 49: overused_wires=85; traffic_on_overused_wires=170; total_route_cost=944703817401.70; total_path_length=3476; 
+run 50: overused_wires=79; traffic_on_overused_wires=158; total_route_cost=1403559954401.97; total_path_length=3590; 
+Routing did not converge after 50 iterations
+Process exit code: 0
+
+=== 80% of outputs, 1 sinks per output ===
+Reading file: pips.txt
+Routing 77 connections from 77 LUT outputs (80%), 1 sinks per output
+run 1: overused_wires=5; traffic_on_overused_wires=10; total_route_cost=783.50; total_path_length=781; 
+run 2: overused_wires=2; traffic_on_overused_wires=4; total_route_cost=785.10; total_path_length=781; 
+run 3: overused_wires=0; traffic_on_overused_wires=0; total_route_cost=786.50; total_path_length=783; 
+Routed all 77 connections in 3 iterations
+Process exit code: 0
+
+=== 80% of outputs, 2 sinks per output ===
+Reading file: pips.txt
+Routing 154 connections from 77 LUT outputs (80%), 2 sinks per output
+run 1: overused_wires=39; traffic_on_overused_wires=78; total_route_cost=1573.50; total_path_length=1550; 
+run 2: overused_wires=28; traffic_on_overused_wires=56; total_route_cost=1601.20; total_path_length=1558; 
+run 3: overused_wires=18; traffic_on_overused_wires=36; total_route_cost=1637.60; total_path_length=1586; 
+run 4: overused_wires=10; traffic_on_overused_wires=20; total_route_cost=1680.12; total_path_length=1620; 
+run 5: overused_wires=4; traffic_on_overused_wires=8; total_route_cost=1707.66; total_path_length=1650; 
+run 6: overused_wires=0; traffic_on_overused_wires=0; total_route_cost=1718.99; total_path_length=1668; 
+Routed all 154 connections in 6 iterations
+Process exit code: 0
+
+=== 80% of outputs, 3 sinks per output ===
+Reading file: pips.txt
+Routing 231 connections from 77 LUT outputs (80%), 3 sinks per output
+run 1: overused_wires=298; traffic_on_overused_wires=596; total_route_cost=2564.00; total_path_length=2409; 
+run 2: overused_wires=230; traffic_on_overused_wires=464; total_route_cost=2843.50; total_path_length=2507; 
+run 3: overused_wires=185; traffic_on_overused_wires=370; total_route_cost=3138.16; total_path_length=2611; 
+run 4: overused_wires=142; traffic_on_overused_wires=284; total_route_cost=3394.97; total_path_length=2723; 
+run 5: overused_wires=115; traffic_on_overused_wires=230; total_route_cost=3744.77; total_path_length=2817; 
+run 6: overused_wires=104; traffic_on_overused_wires=208; total_route_cost=4202.88; total_path_length=3003; 
+run 7: overused_wires=103; traffic_on_overused_wires=206; total_route_cost=4879.13; total_path_length=3109; 
+run 8: overused_wires=88; traffic_on_overused_wires=176; total_route_cost=5721.44; total_path_length=3313; 
+run 9: overused_wires=96; traffic_on_overused_wires=192; total_route_cost=7237.45; total_path_length=3577; 
+run 10: overused_wires=108; traffic_on_overused_wires=216; total_route_cost=10346.27; total_path_length=3641; 
+run 11: overused_wires=80; traffic_on_overused_wires=160; total_route_cost=11426.30; total_path_length=3479; 
+run 12: overused_wires=102; traffic_on_overused_wires=204; total_route_cost=18335.37; total_path_length=3735; 
+run 13: overused_wires=89; traffic_on_overused_wires=178; total_route_cost=27224.60; total_path_length=3647; 
+run 14: overused_wires=93; traffic_on_overused_wires=186; total_route_cost=41087.66; total_path_length=3727; 
+run 15: overused_wires=93; traffic_on_overused_wires=186; total_route_cost=59516.77; total_path_length=3815; 
+run 16: overused_wires=94; traffic_on_overused_wires=188; total_route_cost=99482.79; total_path_length=3681; 
+run 17: overused_wires=78; traffic_on_overused_wires=156; total_route_cost=142620.41; total_path_length=3697; 
+run 18: overused_wires=89; traffic_on_overused_wires=178; total_route_cost=257704.33; total_path_length=3547; 
+run 19: overused_wires=100; traffic_on_overused_wires=200; total_route_cost=456986.09; total_path_length=3689; 
+run 20: overused_wires=82; traffic_on_overused_wires=164; total_route_cost=616832.70; total_path_length=3647; 
+run 21: overused_wires=59; traffic_on_overused_wires=118; total_route_cost=754204.51; total_path_length=3493; 
+run 22: overused_wires=54; traffic_on_overused_wires=108; total_route_cost=1242696.54; total_path_length=3529; 
+run 23: overused_wires=77; traffic_on_overused_wires=154; total_route_cost=2318388.95; total_path_length=3733; 
+run 24: overused_wires=74; traffic_on_overused_wires=148; total_route_cost=3817687.82; total_path_length=3547; 
+run 25: overused_wires=84; traffic_on_overused_wires=168; total_route_cost=6799002.94; total_path_length=3859; 
+run 26: overused_wires=91; traffic_on_overused_wires=182; total_route_cost=11382195.14; total_path_length=3661; 
+run 27: overused_wires=84; traffic_on_overused_wires=168; total_route_cost=18157767.60; total_path_length=3585; 
+run 28: overused_wires=102; traffic_on_overused_wires=204; total_route_cost=29617334.02; total_path_length=3571; 
+run 29: overused_wires=69; traffic_on_overused_wires=138; total_route_cost=39206986.78; total_path_length=3655; 
+run 30: overused_wires=70; traffic_on_overused_wires=140; total_route_cost=59404935.06; total_path_length=3545; 
+run 31: overused_wires=74; traffic_on_overused_wires=148; total_route_cost=112989489.64; total_path_length=3533; 
+run 32: overused_wires=79; traffic_on_overused_wires=158; total_route_cost=184502101.31; total_path_length=3635; 
+run 33: overused_wires=57; traffic_on_overused_wires=114; total_route_cost=260321175.19; total_path_length=3521; 
+run 34: overused_wires=59; traffic_on_overused_wires=118; total_route_cost=411066175.74; total_path_length=3401; 
+run 35: overused_wires=71; traffic_on_overused_wires=142; total_route_cost=773126887.64; total_path_length=3629; 
+run 36: overused_wires=69; traffic_on_overused_wires=138; total_route_cost=1184732385.17; total_path_length=3559; 
+run 37: overused_wires=72; traffic_on_overused_wires=144; total_route_cost=2023798088.77; total_path_length=3681; 
+run 38: overused_wires=66; traffic_on_overused_wires=132; total_route_cost=2979384894.02; total_path_length=3547; 
+run 39: overused_wires=68; traffic_on_overused_wires=136; total_route_cost=5523454214.27; total_path_length=3783; 
+run 40: overused_wires=93; traffic_on_overused_wires=186; total_route_cost=9819469757.32; total_path_length=3733; 
+run 41: overused_wires=93; traffic_on_overused_wires=186; total_route_cost=16186136423.94; total_path_length=3847; 
+run 42: overused_wires=88; traffic_on_overused_wires=176; total_route_cost=25196293831.08; total_path_length=3609; 
+run 43: overused_wires=58; traffic_on_overused_wires=116; total_route_cost=32269961632.77; total_path_length=3481; 
+run 44: overused_wires=75; traffic_on_overused_wires=150; total_route_cost=58815508355.94; total_path_length=3629; 
+run 45: overused_wires=63; traffic_on_overused_wires=126; total_route_cost=84287260586.12; total_path_length=3777; 
+run 46: overused_wires=70; traffic_on_overused_wires=140; total_route_cost=141755843207.60; total_path_length=3571; 
+run 47: overused_wires=76; traffic_on_overused_wires=152; total_route_cost=250103278018.81; total_path_length=3607; 
+run 48: overused_wires=81; traffic_on_overused_wires=162; total_route_cost=376626109908.20; total_path_length=3627; 
+run 49: overused_wires=94; traffic_on_overused_wires=188; total_route_cost=772083519422.06; total_path_length=3721; 
+run 50: overused_wires=64; traffic_on_overused_wires=128; total_route_cost=976717036005.67; total_path_length=3735; 
+Routing did not converge after 50 iterations
+Process exit code: 0
+
+=== 80% of outputs, 4 sinks per output ===
+Reading file: pips.txt
+Routing 308 connections from 77 LUT outputs (80%), 4 sinks per output
+run 1: overused_wires=508; traffic_on_overused_wires=1031; total_route_cost=3358.00; total_path_length=3082; 
+run 2: overused_wires=453; traffic_on_overused_wires=919; total_route_cost=3900.90; total_path_length=3226; 
+run 3: overused_wires=323; traffic_on_overused_wires=646; total_route_cost=4429.38; total_path_length=3358; 
+run 4: overused_wires=307; traffic_on_overused_wires=616; total_route_cost=5086.82; total_path_length=3540; 
+run 5: overused_wires=296; traffic_on_overused_wires=592; total_route_cost=5998.93; total_path_length=3792; 
+run 6: overused_wires=288; traffic_on_overused_wires=580; total_route_cost=7280.27; total_path_length=3966; 
+run 7: overused_wires=296; traffic_on_overused_wires=592; total_route_cost=9416.43; total_path_length=4332; 
+run 8: overused_wires=309; traffic_on_overused_wires=618; total_route_cost=12666.34; total_path_length=4474; 
+run 9: overused_wires=325; traffic_on_overused_wires=652; total_route_cost=18647.22; total_path_length=4676; 
+run 10: overused_wires=292; traffic_on_overused_wires=584; total_route_cost=25099.12; total_path_length=4770; 
+run 11: overused_wires=320; traffic_on_overused_wires=640; total_route_cost=38640.80; total_path_length=4788; 
+run 12: overused_wires=326; traffic_on_overused_wires=652; total_route_cost=62961.11; total_path_length=4838; 
+run 13: overused_wires=329; traffic_on_overused_wires=658; total_route_cost=101734.09; total_path_length=4886; 
+run 14: overused_wires=326; traffic_on_overused_wires=652; total_route_cost=164427.13; total_path_length=4784; 
+run 15: overused_wires=326; traffic_on_overused_wires=652; total_route_cost=261467.52; total_path_length=4842; 
+run 16: overused_wires=332; traffic_on_overused_wires=664; total_route_cost=413737.60; total_path_length=4852; 
+run 17: overused_wires=327; traffic_on_overused_wires=654; total_route_cost=701428.08; total_path_length=4846; 
+run 18: overused_wires=315; traffic_on_overused_wires=630; total_route_cost=1135419.00; total_path_length=4790; 
+run 19: overused_wires=312; traffic_on_overused_wires=624; total_route_cost=1795714.71; total_path_length=4954; 
+run 20: overused_wires=325; traffic_on_overused_wires=650; total_route_cost=3161066.36; total_path_length=4894; 
+run 21: overused_wires=321; traffic_on_overused_wires=642; total_route_cost=5282594.89; total_path_length=4916; 
+run 22: overused_wires=287; traffic_on_overused_wires=574; total_route_cost=8079409.77; total_path_length=4772; 
+run 23: overused_wires=398; traffic_on_overused_wires=796; total_route_cost=16311243.39; total_path_length=5002; 
+run 24: overused_wires=313; traffic_on_overused_wires=626; total_route_cost=22972934.73; total_path_length=4876; 
+run 25: overused_wires=306; traffic_on_overused_wires=612; total_route_cost=38553877.06; total_path_length=4908; 
+run 26: overused_wires=330; traffic_on_overused_wires=660; total_route_cost=64089371.84; total_path_length=5018; 
+run 27: overused_wires=295; traffic_on_overused_wires=590; total_route_cost=94069290.54; total_path_length=4896; 
+run 28: overused_wires=318; traffic_on_overused_wires=636; total_route_cost=161538849.08; total_path_length=4834; 
+run 29: overused_wires=302; traffic_on_overused_wires=604; total_route_cost=251836505.64; total_path_length=5062; 
+run 30: overused_wires=309; traffic_on_overused_wires=618; total_route_cost=449247798.70; total_path_length=4944; 
+run 31: overused_wires=348; traffic_on_overused_wires=696; total_route_cost=749695071.62; total_path_length=5020; 
+run 32: overused_wires=299; traffic_on_overused_wires=598; total_route_cost=1141551392.28; total_path_length=4816; 
+run 33: overused_wires=305; traffic_on_overused_wires=610; total_route_cost=1895383415.25; total_path_length=4854; 
+run 34: overused_wires=323; traffic_on_overused_wires=646; total_route_cost=2948217325.50; total_path_length=5006; 
+run 35: overused_wires=298; traffic_on_overused_wires=596; total_route_cost=4579939557.86; total_path_length=5058; 
+run 36: overused_wires=363; traffic_on_overused_wires=726; total_route_cost=8923793906.85; total_path_length=4992; 
+run 37: overused_wires=305; traffic_on_overused_wires=610; total_route_cost=12767187956.66; total_path_length=4912; 
+run 38: overused_wires=304; traffic_on_overused_wires=608; total_route_cost=20695103015.24; total_path_length=4880; 
+run 39: overused_wires=319; traffic_on_overused_wires=638; total_route_cost=35567024205.73; total_path_length=4900; 
+run 40: overused_wires=377; traffic_on_overused_wires=754; total_route_cost=63666677211.23; total_path_length=5054; 
+run 41: overused_wires=301; traffic_on_overused_wires=603; total_route_cost=92988053881.18; total_path_length=5050; 
+run 42: overused_wires=389; traffic_on_overused_wires=778; total_route_cost=179764714115.70; total_path_length=5218; 
+run 43: overused_wires=336; traffic_on_overused_wires=672; total_route_cost=272844830445.53; total_path_length=5102; 
+run 44: overused_wires=329; traffic_on_overused_wires=658; total_route_cost=429966779425.89; total_path_length=5096; 
+run 45: overused_wires=276; traffic_on_overused_wires=552; total_route_cost=595757654151.62; total_path_length=4848; 
+run 46: overused_wires=290; traffic_on_overused_wires=580; total_route_cost=1030220140223.60; total_path_length=4858; 
+run 47: overused_wires=365; traffic_on_overused_wires=730; total_route_cost=1942591361011.61; total_path_length=5078; 
+run 48: overused_wires=331; traffic_on_overused_wires=662; total_route_cost=2842350143018.29; total_path_length=5058; 
+run 49: overused_wires=291; traffic_on_overused_wires=582; total_route_cost=4616808340253.42; total_path_length=5208; 
+run 50: overused_wires=326; traffic_on_overused_wires=652; total_route_cost=7655553290330.12; total_path_length=5078; 
+Routing did not converge after 50 iterations
+Process exit code: 0
+
+=== 100% of outputs, 1 sinks per output ===
+Reading file: pips.txt
+Routing 96 connections from 96 LUT outputs (100%), 1 sinks per output
+run 1: overused_wires=12; traffic_on_overused_wires=24; total_route_cost=934.00; total_path_length=928; 
+run 2: overused_wires=2; traffic_on_overused_wires=4; total_route_cost=937.60; total_path_length=932; 
+run 3: overused_wires=0; traffic_on_overused_wires=0; total_route_cost=937.00; total_path_length=932; 
+Routed all 96 connections in 3 iterations
+Process exit code: 0
+
+=== 100% of outputs, 2 sinks per output ===
+Reading file: pips.txt
+Routing 192 connections from 96 LUT outputs (100%), 2 sinks per output
+run 1: overused_wires=128; traffic_on_overused_wires=256; total_route_cost=1959.00; total_path_length=1890; 
+run 2: overused_wires=62; traffic_on_overused_wires=124; total_route_cost=2031.80; total_path_length=1928; 
+run 3: overused_wires=29; traffic_on_overused_wires=58; total_route_cost=2083.10; total_path_length=1970; 
+run 4: overused_wires=21; traffic_on_overused_wires=42; total_route_cost=2128.53; total_path_length=2004; 
+run 5: overused_wires=7; traffic_on_overused_wires=14; total_route_cost=2159.58; total_path_length=2042; 
+run 6: overused_wires=2; traffic_on_overused_wires=4; total_route_cost=2190.99; total_path_length=2084; 
+run 7: overused_wires=1; traffic_on_overused_wires=2; total_route_cost=2200.39; total_path_length=2094; 
+run 8: overused_wires=0; traffic_on_overused_wires=0; total_route_cost=2187.00; total_path_length=2090; 
+Routed all 192 connections in 8 iterations
+Process exit code: 0
+
+=== 100% of outputs, 3 sinks per output ===
+Reading file: pips.txt
+Routing 288 connections from 96 LUT outputs (100%), 3 sinks per output
+run 1: overused_wires=467; traffic_on_overused_wires=943; total_route_cost=3132.50; total_path_length=2888; 
+run 2: overused_wires=378; traffic_on_overused_wires=772; total_route_cost=3586.50; total_path_length=3002; 
+run 3: overused_wires=309; traffic_on_overused_wires=618; total_route_cost=4076.16; total_path_length=3144; 
+run 4: overused_wires=269; traffic_on_overused_wires=540; total_route_cost=4667.63; total_path_length=3338; 
+run 5: overused_wires=270; traffic_on_overused_wires=542; total_route_cost=5589.00; total_path_length=3474; 
+run 6: overused_wires=262; traffic_on_overused_wires=524; total_route_cost=6832.36; total_path_length=3854; 
+run 7: overused_wires=265; traffic_on_overused_wires=530; total_route_cost=8810.77; total_path_length=4152; 
+run 8: overused_wires=281; traffic_on_overused_wires=562; total_route_cost=11610.19; total_path_length=4392; 
+run 9: overused_wires=327; traffic_on_overused_wires=656; total_route_cost=17655.62; total_path_length=4600; 
+run 10: overused_wires=258; traffic_on_overused_wires=516; total_route_cost=22414.34; total_path_length=4566; 
+run 11: overused_wires=326; traffic_on_overused_wires=653; total_route_cost=39638.35; total_path_length=4872; 
+run 12: overused_wires=320; traffic_on_overused_wires=640; total_route_cost=60480.61; total_path_length=4764; 
+run 13: overused_wires=338; traffic_on_overused_wires=676; total_route_cost=98368.87; total_path_length=4790; 
+run 14: overused_wires=321; traffic_on_overused_wires=642; total_route_cost=165651.21; total_path_length=4782; 
+run 15: overused_wires=280; traffic_on_overused_wires=560; total_route_cost=216815.74; total_path_length=4530; 
+run 16: overused_wires=255; traffic_on_overused_wires=510; total_route_cost=348806.50; total_path_length=4680; 
+run 17: overused_wires=280; traffic_on_overused_wires=560; total_route_cost=575618.72; total_path_length=4732; 
+run 18: overused_wires=323; traffic_on_overused_wires=648; total_route_cost=1101223.49; total_path_length=4782; 
+run 19: overused_wires=321; traffic_on_overused_wires=642; total_route_cost=1774033.06; total_path_length=4786; 
+run 20: overused_wires=280; traffic_on_overused_wires=560; total_route_cost=2735608.38; total_path_length=4730; 
+run 21: overused_wires=277; traffic_on_overused_wires=554; total_route_cost=4469043.77; total_path_length=4726; 
+run 22: overused_wires=300; traffic_on_overused_wires=600; total_route_cost=7663366.79; total_path_length=4860; 
+run 23: overused_wires=272; traffic_on_overused_wires=544; total_route_cost=11737659.87; total_path_length=4496; 
+run 24: overused_wires=329; traffic_on_overused_wires=658; total_route_cost=20954660.96; total_path_length=4822; 
+run 25: overused_wires=267; traffic_on_overused_wires=534; total_route_cost=31363293.32; total_path_length=4720; 
+run 26: overused_wires=300; traffic_on_overused_wires=600; total_route_cost=53250274.21; total_path_length=4770; 
+run 27: overused_wires=280; traffic_on_overused_wires=560; total_route_cost=88643221.47; total_path_length=4738; 
+run 28: overused_wires=287; traffic_on_overused_wires=574; total_route_cost=137848482.17; total_path_length=4738; 
+run 29: overused_wires=301; traffic_on_overused_wires=602; total_route_cost=224446370.21; total_path_length=4716; 
+run 30: overused_wires=319; traffic_on_overused_wires=638; total_route_cost=389016392.64; total_path_length=4706; 
+run 31: overused_wires=281; traffic_on_overused_wires=562; total_route_cost=601485236.09; total_path_length=4664; 
+run 32: overused_wires=312; traffic_on_overused_wires=624; total_route_cost=1016071900.48; total_path_length=4922; 
+run 33: overused_wires=302; traffic_on_overused_wires=604; total_route_cost=1691213587.60; total_path_length=4932; 
+run 34: overused_wires=235; traffic_on_overused_wires=470; total_route_cost=2277179596.93; total_path_length=4670; 
+run 35: overused_wires=278; traffic_on_overused_wires=556; total_route_cost=4279401364.40; total_path_length=4780; 
+run 36: overused_wires=266; traffic_on_overused_wires=532; total_route_cost=6829613724.05; total_path_length=4834; 
+run 37: overused_wires=283; traffic_on_overused_wires=566; total_route_cost=11312063557.45; total_path_length=4706; 
+run 38: overused_wires=316; traffic_on_overused_wires=632; total_route_cost=20150964548.89; total_path_length=5074; 
+run 39: overused_wires=267; traffic_on_overused_wires=534; total_route_cost=29529765752.59; total_path_length=4824; 
+run 40: overused_wires=263; traffic_on_overused_wires=526; total_route_cost=46334180092.01; total_path_length=4720; 
+run 41: overused_wires=265; traffic_on_overused_wires=530; total_route_cost=75084657914.88; total_path_length=4866; 
+run 42: overused_wires=285; traffic_on_overused_wires=570; total_route_cost=118907784611.74; total_path_length=4868; 
+run 43: overused_wires=293; traffic_on_overused_wires=586; total_route_cost=218126207987.36; total_path_length=4800; 
+run 44: overused_wires=239; traffic_on_overused_wires=478; total_route_cost=314580639280.46; total_path_length=4788; 
+run 45: overused_wires=263; traffic_on_overused_wires=526; total_route_cost=505962992646.50; total_path_length=4774; 
+run 46: overused_wires=219; traffic_on_overused_wires=438; total_route_cost=783488357286.19; total_path_length=4922; 
+run 47: overused_wires=271; traffic_on_overused_wires=542; total_route_cost=1485907688453.57; total_path_length=4724; 
+run 48: overused_wires=309; traffic_on_overused_wires=618; total_route_cost=2401972223200.07; total_path_length=4792; 
+run 49: overused_wires=272; traffic_on_overused_wires=544; total_route_cost=3847863376207.55; total_path_length=4792; 
+run 50: overused_wires=287; traffic_on_overused_wires=574; total_route_cost=6334851083881.25; total_path_length=4760; 
+Routing did not converge after 50 iterations
+Process exit code: 0
+
+=== 100% of outputs, 4 sinks per output ===
+Reading file: pips.txt
+Routing 384 connections from 96 LUT outputs (100%), 4 sinks per output
+run 1: overused_wires=953; traffic_on_overused_wires=2025; total_route_cost=4685.00; total_path_length=4052; 
+run 2: overused_wires=862; traffic_on_overused_wires=1794; total_route_cost=5966.40; total_path_length=4316; 
+run 3: overused_wires=883; traffic_on_overused_wires=1783; total_route_cost=7673.92; total_path_length=4532; 
+run 4: overused_wires=864; traffic_on_overused_wires=1735; total_route_cost=9972.56; total_path_length=4836; 
+run 5: overused_wires=868; traffic_on_overused_wires=1753; total_route_cost=13603.75; total_path_length=5206; 
+run 6: overused_wires=959; traffic_on_overused_wires=1926; total_route_cost=18949.57; total_path_length=5488; 
+run 7: overused_wires=929; traffic_on_overused_wires=1869; total_route_cost=28009.64; total_path_length=5772; 
+run 8: overused_wires=949; traffic_on_overused_wires=1907; total_route_cost=42772.35; total_path_length=6152; 
+run 9: overused_wires=1047; traffic_on_overused_wires=2094; total_route_cost=69921.73; total_path_length=6360; 
+run 10: overused_wires=1055; traffic_on_overused_wires=2116; total_route_cost=117379.66; total_path_length=6494; 
+run 11: overused_wires=1050; traffic_on_overused_wires=2104; total_route_cost=189128.37; total_path_length=6426; 
+run 12: overused_wires=1063; traffic_on_overused_wires=2129; total_route_cost=321171.65; total_path_length=6560; 
+run 13: overused_wires=1107; traffic_on_overused_wires=2214; total_route_cost=547261.18; total_path_length=6602; 
+run 14: overused_wires=1019; traffic_on_overused_wires=2042; total_route_cost=862714.27; total_path_length=6400; 
+run 15: overused_wires=1048; traffic_on_overused_wires=2098; total_route_cost=1471846.90; total_path_length=6542; 
+run 16: overused_wires=1120; traffic_on_overused_wires=2243; total_route_cost=2592299.18; total_path_length=6658; 
+run 17: overused_wires=1093; traffic_on_overused_wires=2188; total_route_cost=4234850.20; total_path_length=6638; 
+run 18: overused_wires=995; traffic_on_overused_wires=1990; total_route_cost=6771379.07; total_path_length=6520; 
+run 19: overused_wires=1038; traffic_on_overused_wires=2077; total_route_cost=11524035.34; total_path_length=6534; 
+run 20: overused_wires=999; traffic_on_overused_wires=1998; total_route_cost=18994358.03; total_path_length=6522; 
+run 21: overused_wires=1048; traffic_on_overused_wires=2096; total_route_cost=31712510.86; total_path_length=6532; 
+run 22: overused_wires=1120; traffic_on_overused_wires=2240; total_route_cost=55240299.24; total_path_length=6514; 
+run 23: overused_wires=1045; traffic_on_overused_wires=2090; total_route_cost=87451418.77; total_path_length=6470; 
+run 24: overused_wires=1063; traffic_on_overused_wires=2126; total_route_cost=145728405.62; total_path_length=6664; 
+run 25: overused_wires=959; traffic_on_overused_wires=1918; total_route_cost=236836157.76; total_path_length=6328; 
+run 26: overused_wires=1047; traffic_on_overused_wires=2097; total_route_cost=409126789.46; total_path_length=6540; 
+run 27: overused_wires=1128; traffic_on_overused_wires=2263; total_route_cost=687243891.90; total_path_length=6686; 
+run 28: overused_wires=1101; traffic_on_overused_wires=2203; total_route_cost=1119127957.79; total_path_length=6590; 
+run 29: overused_wires=1084; traffic_on_overused_wires=2169; total_route_cost=1873277482.14; total_path_length=6558; 
+run 30: overused_wires=1021; traffic_on_overused_wires=2044; total_route_cost=2942190114.92; total_path_length=6536; 
+run 31: overused_wires=1027; traffic_on_overused_wires=2056; total_route_cost=4916509939.41; total_path_length=6540; 
+run 32: overused_wires=1068; traffic_on_overused_wires=2136; total_route_cost=8145537733.67; total_path_length=6542; 
+run 33: overused_wires=1011; traffic_on_overused_wires=2022; total_route_cost=13113660975.22; total_path_length=6616; 
+run 34: overused_wires=975; traffic_on_overused_wires=1950; total_route_cost=21194176527.80; total_path_length=6406; 
+run 35: overused_wires=1074; traffic_on_overused_wires=2148; total_route_cost=36138562552.79; total_path_length=6624; 
+run 36: overused_wires=1071; traffic_on_overused_wires=2143; total_route_cost=60442020134.39; total_path_length=6626; 
+run 37: overused_wires=1065; traffic_on_overused_wires=2130; total_route_cost=98390920391.42; total_path_length=6776; 
+run 38: overused_wires=1097; traffic_on_overused_wires=2196; total_route_cost=157880388640.02; total_path_length=6700; 
+run 39: overused_wires=1077; traffic_on_overused_wires=2155; total_route_cost=260986546866.71; total_path_length=6700; 
+run 40: overused_wires=1139; traffic_on_overused_wires=2278; total_route_cost=432718699047.36; total_path_length=6704; 
+run 41: overused_wires=1020; traffic_on_overused_wires=2044; total_route_cost=673167689000.12; total_path_length=6568; 
+run 42: overused_wires=1100; traffic_on_overused_wires=2205; total_route_cost=1147921881928.69; total_path_length=6636; 
+run 43: overused_wires=1121; traffic_on_overused_wires=2246; total_route_cost=1934326683989.20; total_path_length=6700; 
+run 44: overused_wires=1087; traffic_on_overused_wires=2180; total_route_cost=3091480544116.08; total_path_length=6694; 
+run 45: overused_wires=1050; traffic_on_overused_wires=2100; total_route_cost=4967440662451.84; total_path_length=6700; 
+run 46: overused_wires=1065; traffic_on_overused_wires=2130; total_route_cost=7867449021273.27; total_path_length=6508; 
+run 47: overused_wires=1014; traffic_on_overused_wires=2032; total_route_cost=12726456008726.21; total_path_length=6618; 
+run 48: overused_wires=1116; traffic_on_overused_wires=2234; total_route_cost=21958086548662.59; total_path_length=6770; 
+run 49: overused_wires=1122; traffic_on_overused_wires=2244; total_route_cost=35599013257891.81; total_path_length=6684; 
+run 50: overused_wires=1054; traffic_on_overused_wires=2109; total_route_cost=57907518971262.33; total_path_length=6756; 
+Routing did not converge after 50 iterations
+Process exit code: 0

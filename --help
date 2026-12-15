@@ -1,0 +1,90 @@
+
+=== 20% of outputs, 1 sinks per output ===
+Reading file: pips.txt
+Routing 19 connections from 19 LUT outputs (20%), 1 sinks per output
+run 1: overused_wires=0; traffic_on_overused_wires=0; total_route_cost=197.00; total_path_length=197; 
+Routed all 19 connections in 1 iterations
+Process exit code: 0
+
+=== 20% of outputs, 2 sinks per output ===
+Reading file: pips.txt
+Routing 38 connections from 19 LUT outputs (20%), 2 sinks per output
+run 1: overused_wires=0; traffic_on_overused_wires=0; total_route_cost=382.00; total_path_length=382; 
+Routed all 38 connections in 1 iterations
+Process exit code: 0
+
+=== 20% of outputs, 3 sinks per output ===
+Reading file: pips.txt
+Routing 57 connections from 19 LUT outputs (20%), 3 sinks per output
+run 1: overused_wires=6; traffic_on_overused_wires=12; total_route_cost=580.00; total_path_length=575; 
+run 2: overused_wires=0; traffic_on_overused_wires=0; total_route_cost=583.50; total_path_length=581; 
+Routed all 57 connections in 2 iterations
+Process exit code: 0
+
+=== 20% of outputs, 4 sinks per output ===
+Reading file: pips.txt
+Routing 76 connections from 19 LUT outputs (20%), 4 sinks per output
+run 1: overused_wires=6; traffic_on_overused_wires=12; total_route_cost=784.00; total_path_length=778; 
+run 2: overused_wires=2; traffic_on_overused_wires=4; total_route_cost=787.80; total_path_length=780; 
+run 3: overused_wires=0; traffic_on_overused_wires=0; total_route_cost=788.00; total_path_length=784; 
+Routed all 76 connections in 3 iterations
+Process exit code: 0
+
+=== 40% of outputs, 1 sinks per output ===
+Reading file: pips.txt
+Routing 38 connections from 38 LUT outputs (40%), 1 sinks per output
+run 1: overused_wires=0; traffic_on_overused_wires=0; total_route_cost=392.00; total_path_length=392; 
+Routed all 38 connections in 1 iterations
+Process exit code: 0
+
+=== 40% of outputs, 2 sinks per output ===
+Reading file: pips.txt
+Routing 76 connections from 38 LUT outputs (40%), 2 sinks per output
+run 1: overused_wires=10; traffic_on_overused_wires=20; total_route_cost=770.00; total_path_length=764; 
+run 2: overused_wires=0; traffic_on_overused_wires=0; total_route_cost=770.60; total_path_length=764; 
+Routed all 76 connections in 2 iterations
+Process exit code: 0
+
+=== 40% of outputs, 3 sinks per output ===
+Reading file: pips.txt
+Routing 114 connections from 38 LUT outputs (40%), 3 sinks per output
+run 1: overused_wires=14; traffic_on_overused_wires=28; total_route_cost=1210.00; total_path_length=1200; 
+run 2: overused_wires=11; traffic_on_overused_wires=22; total_route_cost=1223.60; total_path_length=1204; 
+run 3: overused_wires=2; traffic_on_overused_wires=4; total_route_cost=1231.56; total_path_length=1220; 
+run 4: overused_wires=0; traffic_on_overused_wires=0; total_route_cost=1230.00; total_path_length=1220; 
+Routed all 114 connections in 4 iterations
+Process exit code: 0
+
+=== 40% of outputs, 4 sinks per output ===
+Reading file: pips.txt
+Routing 152 connections from 38 LUT outputs (40%), 4 sinks per output
+run 1: overused_wires=84; traffic_on_overused_wires=170; total_route_cost=1611.00; total_path_length=1562; 
+run 2: overused_wires=23; traffic_on_overused_wires=46; total_route_cost=1642.10; total_path_length=1582; 
+run 3: overused_wires=15; traffic_on_overused_wires=30; total_route_cost=1670.82; total_path_length=1606; 
+run 4: overused_wires=11; traffic_on_overused_wires=22; total_route_cost=1726.12; total_path_length=1652; 
+run 5: overused_wires=5; traffic_on_overused_wires=10; total_route_cost=1736.85; total_path_length=1658; 
+run 6: overused_wires=1; traffic_on_overused_wires=2; total_route_cost=1728.74; total_path_length=1670; 
+run 7: overused_wires=0; traffic_on_overused_wires=0; total_route_cost=1734.50; total_path_length=1682; 
+Routed all 152 connections in 7 iterations
+Process exit code: 0
+
+=== 60% of outputs, 1 sinks per output ===
+Reading file: pips.txt
+Routing 58 connections from 58 LUT outputs (60%), 1 sinks per output
+run 1: overused_wires=2; traffic_on_overused_wires=4; total_route_cost=549.00; total_path_length=548; 
+run 2: overused_wires=2; traffic_on_overused_wires=4; total_route_cost=552.40; total_path_length=548; 
+run 3: overused_wires=0; traffic_on_overused_wires=0; total_route_cost=554.00; total_path_length=552; 
+Routed all 58 connections in 3 iterations
+Process exit code: 0
+
+=== 60% of outputs, 2 sinks per output ===
+Reading file: pips.txt
+Routing 116 connections from 58 LUT outputs (60%), 2 sinks per output
+run 1: overused_wires=13; traffic_on_overused_wires=26; total_route_cost=1176.50; total_path_length=1170; 
+run 2: overused_wires=8; traffic_on_overused_wires=16; total_route_cost=1175.90; total_path_length=1166; 
+run 3: overused_wires=2; traffic_on_overused_wires=4; total_route_cost=1174.06; total_path_length=1164; 
+run 4: overused_wires=0; traffic_on_overused_wires=0; total_route_cost=1176.50; total_path_length=1166; 
+Routed all 116 connections in 4 iterations
+Process exit code: 0
+
+=== 60% of outputs, 3 sinks per output ===

@@ -3,6 +3,7 @@ import argparse
 from dataclasses import dataclass
 import heapq
 import math
+import random
 
 @dataclass   #this is like a struct
 class Connection:
@@ -50,17 +51,40 @@ def main():
         help="Run every routing algorithm on the built-in pin pairs"
     )
 
+    parser.add_argument(
+        "--random-test",
+        nargs=2,
+        metavar=("PERCENT", "SINKS_PER_OUTPUT"),
+        help="Route to random LUT inputs for this percentage of LUT outputs; "
+             "PERCENT may include a trailing %% (example: --random-test 20%% 3)"
+    )
 
     parser.add_argument(
         "--swap",
         action=argparse.BooleanOptionalAction,
         default=False,
-        help="Use LUT input swapping (a* only). With --test-routing it adds a comparison "
-             "of a* and a* + swap on LUT input pins"
+        help="Use LUT input swapping (a* only)."
     )
 
     args = parser.parse_args()
     routemap = parse_file(args.filename)
+
+    if args.random_test is not None:
+        if args.test_routing:
+            parser.error("--random-test and --test-routing cannot be used together")
+        try:
+            percentage = float(args.random_test[0].removesuffix("%"))
+        except ValueError:
+            parser.error("PERCENT must be a number between 0 and 100")
+        try:
+            destinations_per_source = int(args.random_test[1])
+        except ValueError:
+            parser.error("SINKS_PER_OUTPUT must be a positive integer")
+        try:
+            test_random_routes(routemap, percentage, destinations_per_source)
+        except ValueError as error:
+            parser.error(str(error))
+        return
 
     routing_algorithms = {
         "bfs": bfs,
@@ -70,7 +94,7 @@ def main():
 
 
     if args.test_routing:
-        test_setup(routing_algorithms, routemap, args.swap)
+        test_setup(routing_algorithms, routemap)
         return
 
     if not args.source or not args.dest:
@@ -102,14 +126,12 @@ def main():
             f"accesses; largest queue: {biggest_queue}"
         )
 
-def test_setup(routing_algorithms, routemap, swap=False):
-    test_routes = (
-        ("X2Y3.N2MID5", "X2Y3.W1END1"),
-        ("X3Y4.W2END3", "X2Y3.N2MID5"),
-        ("X3Y4.W2END3", "X1Y0.N4END4"),
-        ("X1Y0.N4END4", "X2Y3.W1END1"),
-        ("X2Y3.W1END1", "X2Y4.W6BEG11"),
-        ("X2Y4.W6BEG11", "X3Y1.E1BEG3"),
+def test_setup(routing_algorithms, routemap):
+    test_routes = (           # top left to the different corners of the fpga
+        ("X1Y1.LA_O", "X1Y1.LH_I0"),
+        ("X1Y1.LA_O", "X1Y4.LH_I0"),
+        ("X1Y1.LA_O", "X3Y1.LH_I0"),
+        ("X1Y1.LA_O", "X3Y4.LH_I0"),
     )
 
     for algorithm_name, algorithm in routing_algorithms.items():
@@ -128,30 +150,11 @@ def test_setup(routing_algorithms, routemap, swap=False):
                 f"{dictionary_lookups} dictionary lookups; "
                 f"peak queue: {peak_queue}; "
                 f"route cost: {cost}; "
-                f"Path: {path}; "
+               # f"Path: {path}; "
                 "\n"
                 f"Path length: {path_length}; "
                 "\n"
             )
-
-    if swap:
-        # The routes above do not end at LUT inputs, so swapping cannot change them.
-        # Here we use LUT input pins as destinations and compare a* with a* + swap.
-        lut_routes = (
-            ("X2Y3.N2MID5", "X2Y3.LA_I0"),
-            ("X2Y3.W1END1", "X2Y3.LB_I3"),
-            ("X1Y0.N4END4", "X3Y2.LC_I1"),
-            ("X3Y4.W2END3", "X1Y1.LD_I2"),
-        )
-        print("\nLUT input swapping (a* vs a* + swap):")
-        for source, destination in lut_routes:
-            r1, _, acc1, cost1 = a_star(routemap, source, destination)
-            r2, _, acc2, cost2, reached = a_star_swap(routemap, source, destination)
-            print(f"  {source} -> {destination}")
-            print(f"    a*       : ends at {destination}; cost {cost1}; lookups {acc1}; "
-                  f"hops {len(reconstruct_path(r1, destination)) - 1}")
-            print(f"    a* + swap: ends at {reached}; cost {cost2}; lookups {acc2}; "
-                  f"hops {len(reconstruct_path(r2, reached)) - 1}")
 
 
 # Big picture Idea, connects the src_dest_pairs one by one using the algorithm and the 
@@ -163,30 +166,48 @@ def path_finder(routing_map, src_dest_pairs, pfac_init=0.5, pfac_growth=1.6,
     pfac = pfac_init
 
     for iteration in range(1, max_iter + 1):
-        usage = {}       # rip-up: every run starts empty
+        usage = {}       # wire -> set of source pins using the wire
         routes = {}
+        total_route_cost = 0
+        total_path_length = 0
 
         for pair in src_dest_pairs:
             src, dest = pair[0], pair[1]
             if swap:   # LUT input swapping: may end on any pin of dest's LUT
-                route_dict, _, _, _, reached = a_star_swap(routing_map, src, dest, usage, hist, pfac)
+                route_dict, _, _, route_cost, reached = a_star_swap(
+                    routing_map, src, dest, usage, hist, pfac
+                )
             else:
-                route_dict, _, _, _ = a_star(routing_map, src, dest, usage, hist, pfac)
+                route_dict, _, _, route_cost = a_star(
+                    routing_map, src, dest, usage, hist, pfac
+                )
                 reached = dest if dest in route_dict else None
             if reached is None:
                 raise ValueError(f"No path from {src} to {dest}")
+            total_route_cost += route_cost
             path = reconstruct_path(route_dict, reached)
+            total_path_length += len(path) - 1
             routes[pair] = path
-            for wire in path:          # wire is not unique!!! we need different 
-                usage[wire] += 1
+            for wire in path:
+                usage.setdefault(wire, set()).add(src)
 
         overused = {}
-        for wire, usage_count in usage.items():
+        for wire, source_pins in usage.items():
+            usage_count = len(source_pins)
             if usage_count > capacity:
                 overused[wire] = usage_count
 
         if verbose:
-            print(f"run {iteration}: pfac={pfac:.2f} overused={overused}")
+            overused_wire_count = len(overused)
+            overused_wire_traffic = sum(overused.values())
+            print(
+                f"run {iteration}: "
+                f"overused_wires={overused_wire_count}; "
+                f"traffic_on_overused_wires={overused_wire_traffic}; "
+                f"total_route_cost={total_route_cost:.2f}; "
+                f"total_path_length={total_path_length}; "
+                #f"details={overused}"
+            )
         if len(overused) == 0:
             return routes, iteration   # legal routing found
 
@@ -199,6 +220,45 @@ def path_finder(routing_map, src_dest_pairs, pfac_init=0.5, pfac_growth=1.6,
         pfac = pfac * pfac_growth
 
     return None, max_iter              # did not converge
+
+
+def test_random_routes(routing_map, percentage, destinations_per_source):
+    if not 0 < percentage <= 100:
+        raise ValueError("percentage must be between 1 and 100")
+    if destinations_per_source < 1:
+        raise ValueError("destinations per source must be at least 1")
+
+    input_pins, output_pins = get_lut_pins(routing_map)
+    source_count = round(len(output_pins) * percentage / 100)
+    if source_count == 0:
+        raise ValueError("percentage selects no LUT outputs")
+    if source_count * destinations_per_source > len(input_pins):
+        raise ValueError("not enough unique LUT inputs for these connections")
+
+    sources = random.sample(output_pins, source_count)
+    destinations = random.sample(input_pins, source_count * destinations_per_source)
+
+    pairs = []
+    for source_index, source in enumerate(sources):
+        start = source_index * destinations_per_source
+        for destination in destinations[start:start + destinations_per_source]:
+            pairs.append((source, destination))
+
+    print(
+        f"Routing {len(pairs)} connections from {source_count} LUT outputs "
+        f"({percentage:g}%), {destinations_per_source} sinks per output"
+    )
+    try:
+        routes, iterations = path_finder(routing_map, pairs, verbose=True)
+    except ValueError as error:
+        print(f"Routing failed: {error}")
+        return None, 0
+
+    if routes is None:
+        print(f"Routing did not converge after {iterations} iterations")
+    else:
+        print(f"Routed all {len(routes)} connections in {iterations} iterations")
+    return routes, iterations
 
 
 
@@ -319,7 +379,7 @@ def dijkstra(routing_map, src, dest):    #TODO weighing the routes might need to
 
 
 
-def a_star(routing_map, src, dest, usage=None, hist=None, pfac=0.0, h_weight=1):
+def a_star(routing_map, src, dest, usage=None, hist=None, pfac=0.0):
     usage = usage if usage is not None else {}   # this is just for the case when we do not input usage or hist.
     hist = hist if hist is not None else {}
 
@@ -339,7 +399,8 @@ def a_star(routing_map, src, dest, usage=None, hist=None, pfac=0.0, h_weight=1):
 
     def step_cost(conn, neighbour_name):
         base = 1                       # or int(conn.mux)
-        return (base + hist.get(neighbour_name, 0)) * (1 + pfac * usage.get(neighbour_name, 0))
+        source_count = len(usage.get(neighbour_name, ()))
+        return (base + hist.get(neighbour_name, 0)) * (1 + pfac * source_count)
 
 
     route_dict = {src: None}
@@ -361,7 +422,7 @@ def a_star(routing_map, src, dest, usage=None, hist=None, pfac=0.0, h_weight=1):
         done_nodes.add(current_node_name)
 
         if current_node_name == dest:
-          #  print(progression_list)                                                                    progression list is needed for the a* exercise
+            print(progression_list)                                                                    #progression list is needed for the a* exercise
             return route_dict, biggest_queue, routing_map_accesses, current_node_dist
 
 
@@ -404,13 +465,10 @@ def lut_input_group(pin):
 
 
 def a_star_swap(routing_map, src, dest, usage=None, hist=None, pfac=0.0, h_weight=3):
-    """Like a_star, but with LUT input swapping: the search stops at the first
-    (= cheapest) pin of dest's LUT that it reaches, not only at dest itself.
-    Pin congestion is part of the cost (usage/hist), so a busy pin is avoided.
+    #Like a_star, but with LUT input swapping: the search stops at the first
+    #(= cheapest) pin of dest's LUT that it reaches, not only at dest itself.
+    #Pin congestion is part of the cost (usage/hist), so a busy pin is avoided.
 
-    Returns (route_dict, biggest_queue, routing_map_accesses, cost, reached_pin).
-    reached_pin is None if no pin of the LUT is reachable. Use
-    reconstruct_path(route_dict, reached_pin) to get the path."""
     usage = usage if usage is not None else {}
     hist = hist if hist is not None else {}
     targets = set(lut_input_group(dest))
@@ -427,7 +485,8 @@ def a_star_swap(routing_map, src, dest, usage=None, hist=None, pfac=0.0, h_weigh
         return abs(int(tile[1:y_index]) - dest_x) + abs(int(tile[y_index + 1:]) - dest_y)
 
     def step_cost(neighbour_name):
-        return (1 + hist.get(neighbour_name, 0)) * (1 + pfac * usage.get(neighbour_name, 0))
+        source_count = len(usage.get(neighbour_name, ()))
+        return (1 + hist.get(neighbour_name, 0)) * (1 + pfac * source_count)
 
     route_dict = {src: None}
     done_nodes = set()
@@ -478,7 +537,7 @@ def bfs(routing_map, src, dest):
     route_dict[src] = None
     queue = []
     next_queue = []
-    queue.append(src)     # not really sure what src is 
+    queue.append(src) 
     while(len(queue) != 0):
         if(len(queue) > biggest_queue):
             biggest_queue = len(queue)
